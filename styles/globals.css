@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .bg-highlite {
+    background-color: #eae8fb;
+  }
+
+  .bg-bgGray {
+    background-color: #c5b9de;
+  }
+
+  .text-primary {
+    color: #5542f6;
+  }
+}
+button {
+  @apply cursor-pointer;
+}
+
+img {
+  max-height: 100%;
+}
+
+input,
+textarea,
+select {
+  @apply border-2 bg-white border-gray-300 rounded-md w-full py-1 px-2;
+  @apply shadow-md;
+  @apply mb-2;
+}
+
+input:focus,
+textarea:focus,
+section:focus {
+  @apply border-blue-900;
+}
+
+h1 {
+  @apply text-gray-900 mb-4 text-xl;
+}
+
+label {
+  @apply text-shadow-gray-600;
+}
+
+.btn-primary {
+  @apply bg-blue-900 text-white px-4 py-1 rounded-sm cursor-pointer;
+}
+
+table.basic {
+  @apply w-full bg-white rounded-sm shadow-sm;
+}
+
+table.basic thead tr td,
+table.basic thead tr th {
+  @apply text-sm text-gray-600 uppercase border-b border-gray-300 px-4 py-2;
+}
+
+table.basic tr td {
+  @apply px-4 py-1;
+}
+
+table.basic a {
+  @apply bg-gray-600 text-white text-sm px-4 py-1 rounded-md inline-flex gap-1 mr-2;
+}
+
+.btn-red,
+.btn-default {
+  @apply px-4 py-1 rounded-md cursor-pointer;
+}
+
+.btn-red {
+  @apply bg-red-700 text-white;
+}
+
+.btn-default {
+  @apply bg-gray-600 text-white;
+}
