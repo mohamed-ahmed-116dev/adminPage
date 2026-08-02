@@ -1,40 +1,102 @@
-This is a [Next.js](https://nextjs.org) project tailwindcss with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Ecommerce Admin Dashboard
 
-## Getting Started
+A professional admin dashboard for managing an ecommerce store built with Next.js, MongoDB, and NextAuth. This project provides a streamlined interface for controlling products, categories, orders, and user access from a single application.
 
-First, run the development server:
+## Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+This application is designed for store administrators who need to oversee day-to-day ecommerce operations efficiently. It combines a secure authentication flow with role-based access control and a set of management tools for catalog and order administration.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Key Features
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+- Secure Google authentication with NextAuth
+- Role-based access for admin and superadmin users
+- Dashboard metrics for orders and revenue by day, week, and month
+- Product management with create, edit, and delete actions
+- Product image uploads via AWS S3
+- Category management with parent/child relationships and custom properties
+- Order review with customer and shipping details
+- User administration with invite-based access and promotion to admin roles
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## Tech Stack
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+- Next.js 15 (Pages Router)
+- React 19
+- MongoDB with Mongoose
+- NextAuth for authentication and session management
+- Tailwind CSS for styling
+- AWS S3 for product image storage
+- Axios, SweetAlert2, and react-sortablejs for UI interactions
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+- `components/` – reusable UI components such as layout, navigation, forms, and loaders
+- `lib/` – shared helpers for authentication, MongoDB, and Mongoose connections
+- `models/` – Mongoose schemas for users, products, categories, orders, and invitations
+- `pages/` – application routes and API handlers
+- `public/` – static assets
+- `styles/` – global styling and theme files
+- `utils/` – utility helpers such as alert wrappers
 
-To learn more about Next.js, take a look at the following resources:
+## Prerequisites
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+Before running the project locally, make sure you have:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Node.js 18 or newer
+- npm
+- A MongoDB instance
+- Google OAuth credentials
+- An AWS S3 bucket with access keys for image uploads
 
-## Deploy on Vercel
+## Installation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd ecommerce-admin
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Create a `.env.local` file in the project root and add the required environment variables:
+   ```env
+   MONGODB_URI=your_mongodb_connection_string
+   GOOGLE_ID=your_google_oauth_client_id
+   GOOGLE_SECRET=your_google_oauth_client_secret
+   S3_ACCESS_KEY=your_aws_access_key
+   S3_SECRET_ACCESS_KEY=your_aws_secret_key
+   ```
+
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Available Scripts
+
+- `npm run dev` – start the development server
+- `npm run build` – create a production build
+- `npm run start` – run the production build locally
+- `npm run lint` – run ESLint checks
+
+## Usage
+
+Once the app is running:
+
+- Sign in with your Google account
+- Access the dashboard to review order and revenue metrics
+- Manage products and categories from the admin navigation
+- Review orders and manage user access from the admin controls
+
+## Deployment
+
+This project can be deployed to platforms such as Vercel or any Node.js-compatible hosting service that supports environment variables and external services like MongoDB and AWS S3.
+
+## Notes
+
+- Product images are uploaded to AWS S3 and linked from the database.
+- Access is controlled through NextAuth session roles, so only authorized users can manage store data.
